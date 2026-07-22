@@ -1,0 +1,225 @@
+.about-page {
+  width: 100%;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--orange) transparent;
+}
+
+.about-page::-webkit-scrollbar {
+  width: 4px;
+}
+
+.about-page::-webkit-scrollbar-thumb {
+  background: var(--orange);
+  border-radius: 999px;
+}
+
+.about-hero {
+  min-height: 70vh;
+  justify-content: center;
+  padding-bottom: 3rem;
+}
+
+.about-section {
+  width: 100%;
+  padding: 3rem 0 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.about-section__title {
+  font-size: clamp(1.4rem, 3vw, 2.25rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+}
+
+.about-section__title::after {
+  content: '';
+  display: block;
+  margin-top: 0.75rem;
+  width: 3rem;
+  height: 1px;
+  background: var(--white);
+}
+
+.about-section__lead,
+.about-section__note {
+  color: var(--off-white);
+  line-height: 1.7;
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-section__note {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  color: var(--white);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.about-pillar h4 {
+  font-size: 1.15rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  color: var(--orange);
+}
+
+.about-pillar p {
+  color: var(--off-white);
+  line-height: 1.7;
+}
+
+.about-domains {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  list-style: none;
+}
+
+.about-domains li {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 1rem 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85rem;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.about-domains li:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.about-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.about-tab {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--white);
+  padding: 0.55rem 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.about-tab:hover,
+.about-tab--active {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--black);
+}
+
+.about-team,
+.about-mentors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  list-style: none;
+}
+
+.about-mentors {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  min-height: 100%;
+}
+
+.about-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.35rem;
+  color: var(--orange);
+}
+
+.about-card h4 {
+  font-weight: 400;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.about-card p {
+  color: var(--off-white);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.about-empty {
+  grid-column: 1 / -1;
+  color: var(--off-white);
+  padding: 1rem 0;
+}
+
+body[data-namespace='about'] {
+  overflow: hidden;
+}
+
+body[data-namespace='about'] .container {
+  height: calc(100vh - 15vh);
+}
+
+body[data-namespace='about'] main {
+  align-items: stretch;
+  padding-bottom: 2vh;
+  overflow: hidden;
+}
+
+@media (max-width: 1100px) {
+  .about-pillars,
+  .about-domains,
+  .about-team {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-mentors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: auto;
+    padding-top: 1rem;
+  }
+
+  .about-pillars,
+  .about-domains,
+  .about-team,
+  .about-mentors {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section {
+    padding: 2rem 0 0.5rem;
+  }
+}
